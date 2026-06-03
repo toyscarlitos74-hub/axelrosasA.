@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Derivative Gold Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fefce8 0%, #fef3c7 100%);
+            --gold-base: #eab308;
+            --gold-gradient: linear-gradient(135deg, #fcd34d 0%, #d97706 100%);
+            --gold-dark: #78350f;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-stroke: rgba(217, 119, 6, 0.15);
+            --text-main: #451a03;
+            --text-muted: #92400e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Contenedor Mockup Móvil */
+        .phone-wrapper {
+            width: 100%;
+            max-width: 440px;
+            padding: 24px;
+            padding-bottom: 60px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Header con Estilo */
+        .header-app {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .header-app .tag {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--gold-dark);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: inline-block;
+            margin-bottom: 10px;
+            border: 1px solid rgba(217, 119, 6, 0.2);
+        }
+
+        .header-app h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .header-app p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        /* Tarjeta de Entrada Principal */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-stroke);
+            border-radius: 28px;
+            padding: 24px;
+            box-shadow: 0 16px 32px -4px rgba(120, 53, 15, 0.06);
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .main-input {
+            width: 100%;
+            border: 2px solid rgba(217, 119, 6, 0.1);
+            background: rgba(254, 243, 199, 0.4);
+            padding: 20px;
+            padding-right: 50px;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+        }
+
+        .main-input:focus {
+            border-color: #d97706;
+            background: #ffffff;
+            box-shadow: 0 0 0 5px rgba(217, 119, 6, 0.15);
+        }
+
+        .clear-btn {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+            font-weight: 700;
+            display: none;
+        }
+
+        /* Botón de Acción Principal */
+        .btn-submit {
+            width: 100%;
+            background: var(--gold-gradient);
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 20px -4px rgba(217, 119, 6, 0.4);
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.97);
+            box-shadow: 0 4px 10px -2px rgba(217, 119, 6, 0.3);
+        }
+
+        /* Sección de Resultados */
+        .results-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            display: none;
+        }
+
+        .step-card {
+            background: #ffffff;
+            border: 1px solid rgba(217, 119, 6, 0.1);
+            border-radius: 22px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(120, 53, 15, 0.02);
+            animation: cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s forwards slideIn;
+            opacity: 0;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-card h3 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .step-card p {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .formula-badge {
+            background: #fffbeb;
+            border: 1px dashed #f59e0b;
+            color: var(--gold-dark);
+            padding: 14px;
+            border-radius: 14px;
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            font-size: 1.05rem;
+            text-align: center;
+        }
+
+        /* Bloque de Resultado Destacado */
+        .final-card {
+            background: var(--text-main);
+            border-radius: 24px;
+            padding: 26px;
+            text-align: center;
+            color: #ffffff;
+            box-shadow: 0 20px 30px -8px rgba(69, 26, 3, 0.3);
+        }
+
+        .final-card h2 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fbbf24;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .final-math {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #ffffff;
+            word-wrap: break-word;
+        }
+
+        .final-math span {
+            color: #fbbf24;
+        }
+
+        /* Sugerencias Rápidas de Input */
+        .chips-container {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+        .chips-container::-webkit-scrollbar { display: none; }
+
+        .chip {
+            background: #ffffff;
+            border: 1px solid rgba(217, 119, 6, 0.15);
+            padding: 8px 14px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .chip:active {
+            background: var(--gold-light);
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-wrapper">
+    
+    <div class="header-app">
+        <span class="tag">AI Math Assistant</span>
+        <h1>Gold Derivative</h1>
+        <p>Derivadas paso a paso con estilo pro</p>
+    </div>
+
+    <div class="glass-card">
+        <label>Escribe tu expresión</label>
+        <div class="input-wrapper">
+            <input type="text" id="calcInput" class="main-input" placeholder="Ej: 3x^4 - 2cos(x)" autocomplete="off" oninput="toggleClearBtn()">
+            <button class="clear-btn" id="clearBtn" onclick="limpiarInput()">×</button>
+        </div>
+        
+        <button class="btn-submit" onclick="procesarCalculo()">
+            <span>Calcular Derivada</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+
+        <div class="chips-container">
+            <div class="chip" onclick="insertarEjemplo('4x^3 - 5x + 2')">4x³ - 5x + 2</div>
+            <div class="chip" onclick="insertarEjemplo('2cos(x) + 3ln(x)')">2cos(x) + 3ln(x)</div>
+            <div class="chip" onclick="insertarEjemplo('6csc(x) - 8')">6csc(x) - 8</div>
+        </div>
+    </div>
+
+    <div id="resultsWrapper" class="results-wrapper">
+        <div id="stepsArea"></div>
+
+        <div class="final-card">
+            <h2>Resultado Optimizado</h2>
+            <div class="final-math" id="finalMathText"></div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function toggleClearBtn() {
+    const input = document.getElementById('calcInput');
+    const btn = document.getElementById('clearBtn');
+    btn.style.display = input.value.length > 0 ? 'block' : 'none';
+}
+
+function limpiarInput() {
+    const input = document.getElementById('calcInput');
+    input.value = '';
+    toggleClearBtn();
+    document.getElementById('resultsWrapper').style.display = 'none';
+    input.focus();
+}
+
+function insertarEjemplo(txt) {
+    const input = document.getElementById('calcInput');
+    input.value = txt;
+    toggleClearBtn();
+    procesarCalculo();
+}
+
+function procesarCalculo() {
+    const input = document.getElementById('calcInput').value.replace(/\s+/g, '');
+    const wrapper = document.getElementById('resultsWrapper');
+    const stepsArea = document.getElementById('stepsArea');
+    const finalMathText = document.getElementById('finalMathText');
+
+    if (!input) return;
+
+    stepsArea.innerHTML = "";
+    let finalArray = [];
+    const terminos = input.match(/[+-]?[^+-]+/g);
+
+    terminos.forEach((term, idx) => {
+        let title = `Término ${idx + 1} • ${term}`;
+        let desc = "";
+        let formula = "";
+        let res = "";
+
+        if (term.includes("ln(x)")) {
+            let c = parseCoef(term.split("ln(x)")[0]);
+            desc = `Detectamos un logaritmo natural. Su derivada estándar es 1/x. Al multiplicarlo por su coeficiente, la expresión se reduce directamente.`;
+            formula = `d/dx [${c}ln(x)] = ${c} / x`;
+            res = c > 0 ? `+${c}/x` : `${c}/x`;
+            appendStep(title, desc, formula);
+        }
+        else if (term.includes("cos(x)")) {
+            let c = parseCoef(term.split("cos(x)")[0]);
+            let nc = c * -1;
+            desc = `Para la función Coseno, aplicamos la identidad de su derivada trigonométrica, la cual cambia el signo: d/dx[cos(x)] = -sin(x).`;
+            formula = `d/dx [${c}cos(x)] = ${nc}sin(x)`;
+            res = nc > 0 ? `+${nc}sin(x)` : `${nc}sin(x)`;
+            appendStep(title, desc, formula);
+        }
+        else if (term.includes("csc(x)")) {
+            let c = parseCoef(term.split("csc(x)")[0]);
+            let nc = c * -1;
+            desc = `La Cosecante es una función trigonométrica compleja. Su regla de derivación nos entrega el producto de la cosecante por la cotangente con signo negativo.`;
+            formula = `d/dx [${c}csc(x)] = ${nc}csc(x)cot(x)`;
+            res = nc > 0 ? `+${nc}csc(x)cot(x)` : `${nc}csc(x)cot(x)`;
+            appendStep(title, desc, formula);
+        }
+        else {
+            let c = 0, e = 0;
+            if (term.includes('x')) {
+                if (term.includes('^')) {
+                    let p = term.split('x^');
+                    c = parseCoef(p[0]); e = parseFloat(p[1]);
+                } else {
+                    let p = term.split('x');
+                    c = parseCoef(p[0]); e = 1;
+                }
+            } else {
+                c = parseFloat(term); e = 0;
+            }
+
+            if (e === 0) {
+                desc = `Al ser un término constante (un número puro sin variable), su tasa de cambio o derivada es nula.`;
+                formula = `d/dx [${c}] = 0`;
+                appendStep(title, desc, formula);
+            } else {
+                let nc = c * e;
+                let ne = e - 1;
+                desc = `Aplicamos la regla de la potencia: multiplicamos el coeficiente actual por el exponente original (${e}) y disminuimos el grado del exponente en 1.`;
+                formula = `(${e} * ${c})x^(${e}-1) = ${nc}x^${ne}`;
+                appendStep(title, desc, formula);
+                
+                if (ne === 0) res = nc > 0 ? `+${nc}` : `${nc}`;
+                else if (ne === 1) res = nc > 0 ? `+${nc}x` : `${nc}x`;
+                else res = nc > 0 ? `+${nc}x^${ne}` : `${nc}x^${ne}`;
+            }
+        }
+        if (res) finalArray.push(res);
+    });
+
+    let finalStr = finalArray.join(" ").replace(/\+ /g, "+").replace(/- /g, "-");
+    if(finalStr.startsWith("+")) finalStr = finalStr.substring(1);
+    
+    finalStr = finalStr.replace(/\+/g, " + ").replace(/-/g, " - ");
+    if(finalStr.startsWith(" - ")) finalStr = "-" + finalStr.substring(3);
+
+    finalMathText.innerHTML = finalStr ? `<span>f'(x) =</span> ${finalStr}` : "<span>f'(x) =</span> 0";
+    wrapper.style.display = 'flex';
+}
+
+function parseCoef(r) {
+    if (r === "" || r === "+") return 1;
+    if (r === "-") return -1;
+    return parseFloat(r);
+}
+
+function appendStep(t, d, f) {
+    const card = document.createElement('div');
+    card.className = 'step-card';
+    card.innerHTML = `<h3>${t}</h3><p>${d}</p><div class="formula-badge">${f}</div>`;
+    document.getElementById('stepsArea').appendChild(card);
+}
+</script>
+
+</body>
+</html>
